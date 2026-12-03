@@ -215,6 +215,19 @@ public class ConfigActivity extends Activity {
         return s.isEmpty() ? fallback : s;
     }
 
+    // Returns positive if v1 > v2, negative if v1 < v2, 0 if equal
+    private static int compareVersions(String v1, String v2) {
+        String[] p1 = v1.split("\\.");
+        String[] p2 = v2.split("\\.");
+        int len = Math.max(p1.length, p2.length);
+        for (int i = 0; i < len; i++) {
+            int n1 = i < p1.length ? Integer.parseInt(p1[i]) : 0;
+            int n2 = i < p2.length ? Integer.parseInt(p2[i]) : 0;
+            if (n1 != n2) return n1 - n2;
+        }
+        return 0;
+    }
+
     private void checkForUpdate() {
         Toast.makeText(this, "Checking for updates…", Toast.LENGTH_SHORT).show();
         new Thread(() -> {
@@ -237,7 +250,7 @@ public class ConfigActivity extends Activity {
                 String latest = latestTag.startsWith("v") ? latestTag.substring(1) : latestTag;
                 String current = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
 
-                if (latest.equals(current)) {
+                if (compareVersions(latest, current) <= 0) {
                     runOnUiThread(() -> Toast.makeText(this,
                         "Already on latest version (" + current + ")", Toast.LENGTH_SHORT).show());
                     return;
