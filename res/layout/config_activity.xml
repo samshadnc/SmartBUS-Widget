@@ -285,7 +285,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:gravity="center_vertical">
+                android:gravity="center_vertical"
+                android:layout_marginBottom="6dp">
                 <TextView
                     android:layout_width="20dp"
                     android:layout_height="wrap_content"
@@ -297,6 +298,28 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="samshadnc.com"
+                    android:textColor="#60a5fa"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:background="@null"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <TextView
+                    android:layout_width="20dp"
+                    android:layout_height="wrap_content"
+                    android:text="⌥"
+                    android:textColor="#475569"
+                    android:textSize="12sp"/>
+                <TextView
+                    android:id="@+id/dev_github"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="github.com/samshadnc/SmartBUS-Widget"
                     android:textColor="#60a5fa"
                     android:textSize="12sp"
                     android:textStyle="bold"

@@ -116,6 +116,9 @@ public class ConfigActivity extends Activity {
         findViewById(R.id.dev_website).setOnClickListener(v ->
             startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://samshadnc.com"))));
 
+        findViewById(R.id.dev_github).setOnClickListener(v ->
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/samshadnc/SmartBUS-Widget"))));
+
         findViewById(R.id.btn_share_app).setOnClickListener(v -> shareApp());
 
         findViewById(R.id.link_busrouter).setOnClickListener(v ->
