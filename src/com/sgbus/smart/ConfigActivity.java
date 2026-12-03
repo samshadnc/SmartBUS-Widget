@@ -14,9 +14,6 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import org.json.JSONArray;
-import org.json.JSONObject;
-
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
@@ -232,22 +229,17 @@ public class ConfigActivity extends Activity {
         Toast.makeText(this, "Checking for updates…", Toast.LENGTH_SHORT).show();
         new Thread(() -> {
             try {
-                URL url = new URL("https://api.github.com/repos/samshadnc/SmartBUS-Widget/releases/latest");
+                // Read version.txt directly — no API rate limits
+                URL url = new URL("https://raw.githubusercontent.com/samshadnc/SmartBUS-Widget/main/version.txt");
                 HttpURLConnection conn = (HttpURLConnection) url.openConnection();
                 conn.setConnectTimeout(10000);
                 conn.setReadTimeout(10000);
-                conn.setRequestProperty("Accept", "application/vnd.github.v3+json");
                 conn.setRequestProperty("User-Agent", "SmartBusWidget/1.0");
-                StringBuilder sb = new StringBuilder();
-                try (BufferedReader r = new BufferedReader(new InputStreamReader(conn.getInputStream()))) {
-                    String line;
-                    while ((line = r.readLine()) != null) sb.append(line);
-                }
+                BufferedReader r = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+                String latest = r.readLine().trim();
+                r.close();
                 conn.disconnect();
 
-                JSONObject json = new JSONObject(sb.toString());
-                String latestTag = json.getString("tag_name");
-                String latest = latestTag.startsWith("v") ? latestTag.substring(1) : latestTag;
                 String current = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
 
                 if (compareVersions(latest, current) <= 0) {
@@ -256,21 +248,9 @@ public class ConfigActivity extends Activity {
                     return;
                 }
 
-                // Find APK download URL in assets
-                JSONArray assets = json.getJSONArray("assets");
-                String downloadUrl = null;
-                for (int i = 0; i < assets.length(); i++) {
-                    JSONObject asset = assets.getJSONObject(i);
-                    if (asset.getString("name").endsWith(".apk")) {
-                        downloadUrl = asset.getString("browser_download_url");
-                        break;
-                    }
-                }
-                if (downloadUrl == null) {
-                    runOnUiThread(() -> Toast.makeText(this,
-                        "Update v" + latest + " found but no APK attached yet", Toast.LENGTH_LONG).show());
-                    return;
-                }
+                // Construct download URL directly from version
+                String downloadUrl = "https://github.com/samshadnc/SmartBUS-Widget/releases/download/v"
+                    + latest + "/smartbus.apk";
 
                 final String finalUrl = downloadUrl;
                 final String finalVersion = latest;
