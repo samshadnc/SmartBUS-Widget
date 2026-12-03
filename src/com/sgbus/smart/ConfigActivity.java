@@ -1,15 +1,26 @@
 package com.sgbus.smart;
 
+import android.app.Activity;
+import android.app.AlertDialog;
 import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
-import android.app.Activity;
+import android.provider.Settings;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
 
 public class ConfigActivity extends Activity {
 
@@ -119,6 +130,8 @@ public class ConfigActivity extends Activity {
         findViewById(R.id.dev_github).setOnClickListener(v ->
             startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/samshadnc/SmartBUS-Widget"))));
 
+        findViewById(R.id.btn_check_update).setOnClickListener(v -> checkForUpdate());
+
         findViewById(R.id.btn_share_app).setOnClickListener(v -> shareApp());
 
         findViewById(R.id.link_busrouter).setOnClickListener(v ->
@@ -195,6 +208,111 @@ public class ConfigActivity extends Activity {
     private static String text(EditText et, String fallback) {
         String s = et.getText().toString().trim();
         return s.isEmpty() ? fallback : s;
+    }
+
+    private void checkForUpdate() {
+        Toast.makeText(this, "Checking for updates…", Toast.LENGTH_SHORT).show();
+        new Thread(() -> {
+            try {
+                URL url = new URL("https://api.github.com/repos/samshadnc/SmartBUS-Widget/releases/latest");
+                HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+                conn.setConnectTimeout(10000);
+                conn.setReadTimeout(10000);
+                conn.setRequestProperty("Accept", "application/vnd.github.v3+json");
+                conn.setRequestProperty("User-Agent", "SmartBusWidget/1.0");
+                StringBuilder sb = new StringBuilder();
+                try (BufferedReader r = new BufferedReader(new InputStreamReader(conn.getInputStream()))) {
+                    String line;
+                    while ((line = r.readLine()) != null) sb.append(line);
+                }
+                conn.disconnect();
+
+                JSONObject json = new JSONObject(sb.toString());
+                String latestTag = json.getString("tag_name");
+                String latest = latestTag.startsWith("v") ? latestTag.substring(1) : latestTag;
+                String current = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+
+                if (latest.equals(current)) {
+                    runOnUiThread(() -> Toast.makeText(this,
+                        "Already on latest version (" + current + ")", Toast.LENGTH_SHORT).show());
+                    return;
+                }
+
+                // Find APK download URL in assets
+                JSONArray assets = json.getJSONArray("assets");
+                String downloadUrl = null;
+                for (int i = 0; i < assets.length(); i++) {
+                    JSONObject asset = assets.getJSONObject(i);
+                    if (asset.getString("name").endsWith(".apk")) {
+                        downloadUrl = asset.getString("browser_download_url");
+                        break;
+                    }
+                }
+                if (downloadUrl == null) {
+                    runOnUiThread(() -> Toast.makeText(this,
+                        "Update v" + latest + " found but no APK attached yet", Toast.LENGTH_LONG).show());
+                    return;
+                }
+
+                final String finalUrl = downloadUrl;
+                final String finalVersion = latest;
+                runOnUiThread(() ->
+                    new AlertDialog.Builder(this)
+                        .setTitle("Update available")
+                        .setMessage("v" + finalVersion + " is available (you have v" + current + ").\n\nDownload and install now?")
+                        .setPositiveButton("Update", (d, w) -> downloadAndInstall(finalUrl))
+                        .setNegativeButton("Later", null)
+                        .show());
+
+            } catch (Exception e) {
+                runOnUiThread(() -> Toast.makeText(this,
+                    "Update check failed: " + e.getMessage(), Toast.LENGTH_LONG).show());
+            }
+        }).start();
+    }
+
+    private void downloadAndInstall(String downloadUrl) {
+        Toast.makeText(this, "Downloading update…", Toast.LENGTH_SHORT).show();
+        new Thread(() -> {
+            try {
+                // Follow redirects manually (GitHub redirects to CDN)
+                HttpURLConnection conn = (HttpURLConnection) new URL(downloadUrl).openConnection();
+                conn.setConnectTimeout(30000);
+                conn.setReadTimeout(30000);
+                conn.setRequestProperty("User-Agent", "SmartBusWidget/1.0");
+                conn.setInstanceFollowRedirects(true);
+
+                java.io.File dst = new java.io.File(getCacheDir(), "SmartBus.apk");
+                try (java.io.InputStream in = conn.getInputStream();
+                     java.io.FileOutputStream out = new java.io.FileOutputStream(dst)) {
+                    byte[] buf = new byte[8192];
+                    int n;
+                    while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+                }
+                conn.disconnect();
+
+                runOnUiThread(() -> {
+                    // Android 8+: check if this app is allowed to install packages
+                    if (Build.VERSION.SDK_INT >= 26 && !getPackageManager().canRequestPackageInstalls()) {
+                        Toast.makeText(this,
+                            "Enable 'Install unknown apps' for Smart Bus, then tap Update again",
+                            Toast.LENGTH_LONG).show();
+                        startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                            Uri.parse("package:" + getPackageName())));
+                        return;
+                    }
+                    Uri uri = Uri.parse("content://com.sgbus.smart.provider/SmartBus.apk");
+                    Intent install = new Intent(Intent.ACTION_VIEW);
+                    install.setDataAndType(uri, "application/vnd.android.package-archive");
+                    install.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    install.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(install);
+                });
+            } catch (Exception e) {
+                runOnUiThread(() -> Toast.makeText(this,
+                    "Download failed: " + e.getMessage(), Toast.LENGTH_LONG).show());
+            }
+        }).start();
     }
 
     private void shareApp() {
