@@ -14,6 +14,16 @@ An Android home screen widget that shows Singapore bus arrival times — with au
 
 ---
 
+## Screenshots
+
+<p float="left">
+  <img src="screenshots/home_screen.png" width="45%" alt="Widget on home screen" />
+  &nbsp;&nbsp;
+  <img src="screenshots/settings_screen.png" width="45%" alt="Settings screen" />
+</p>
+
+---
+
 Built without Android Studio or Gradle. Pure Java, compiled with a single shell script.
 
 ---
