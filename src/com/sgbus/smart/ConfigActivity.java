@@ -130,6 +130,11 @@ public class ConfigActivity extends Activity {
         findViewById(R.id.dev_github).setOnClickListener(v ->
             startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/samshadnc/SmartBUS-Widget"))));
 
+        try {
+            String version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+            ((TextView) findViewById(R.id.text_version)).setText("Version " + version);
+        } catch (Exception ignored) {}
+
         findViewById(R.id.btn_check_update).setOnClickListener(v -> checkForUpdate());
 
         findViewById(R.id.btn_share_app).setOnClickListener(v -> shareApp());
