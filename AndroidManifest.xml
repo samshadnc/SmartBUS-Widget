@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.sgbus.smart">
+
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34"/>
+
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+
+    <application
+        android:label="Smart Bus"
+        android:allowBackup="false"
+        android:icon="@drawable/ic_launcher">
+
+        <activity
+            android:name=".ConfigActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.NoTitleBar"
+            android:label="Smart Bus Settings">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+
+        <receiver
+            android:name=".SmartWidgetProvider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="com.sgbus.smart.ACTION_REFRESH"/>
+                <action android:name="com.sgbus.smart.ACTION_BURST_TICK"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/smart_widget_info"/>
+        </receiver>
+
+        <provider
+            android:name=".FileShareProvider"
+            android:authorities="com.sgbus.smart.provider"
+            android:exported="false"
+            android:grantUriPermissions="true"/>
+
+    </application>
+</manifest>

@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0b0f1a">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Smart Bus Setup"
+            android:textColor="#e2e8f0"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="4dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Highlights the right direction based on your network"
+            android:textColor="#64748b"
+            android:textSize="13sp"
+            android:layout_marginBottom="28dp"/>
+
+        <!-- Bus Number -->
+        <TextView style="@style/Label" android:text="BUS NUMBER" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <EditText android:id="@+id/input_bus" style="@style/Input" android:hint="e.g. 33 or 33,95" android:inputType="text" android:layout_width="match_parent" android:layout_height="52dp"/>
+
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#1e293b" android:layout_marginBottom="20dp"/>
+
+        <!-- Home stop -->
+        <TextView style="@style/SectionHeader" android:text="HOME STOP" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <TextView style="@style/Label" android:text="STOP CODE" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <EditText android:id="@+id/input_stop1" style="@style/Input" android:hint="e.g. 19089" android:inputType="number" android:layout_width="match_parent" android:layout_height="52dp"/>
+        <TextView style="@style/Label" android:text="LABEL" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <EditText android:id="@+id/input_label1" style="@style/Input" android:hint="e.g. To NUS" android:inputType="text" android:layout_width="match_parent" android:layout_height="52dp"/>
+
+        <!-- Home network detect -->
+        <TextView style="@style/Label" android:text="HOME NETWORK (tap Detect from each WiFi spot)" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <TextView
+            android:id="@+id/text_gw_home"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/input_bg"
+            android:textColor="#94a3b8"
+            android:textSize="12sp"
+            android:gravity="center_vertical"
+            android:padding="12dp"
+            android:minHeight="48dp"
+            android:layout_marginBottom="8dp"
+            android:text="Not saved"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="44dp" android:orientation="horizontal" android:layout_marginBottom="16dp">
+            <TextView
+                android:id="@+id/btn_detect_home"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/btn_bg"
+                android:text="+ Detect Now"
+                android:textColor="#ffffff"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:gravity="center"/>
+            <TextView
+                android:id="@+id/btn_clear_home"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="Clear"
+                android:textColor="#ef4444"
+                android:textSize="13sp"
+                android:gravity="center"
+                android:paddingLeft="16dp"
+                android:paddingRight="4dp"/>
+        </LinearLayout>
+
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#1e293b" android:layout_marginBottom="20dp"/>
+
+        <!-- Destination stop -->
+        <TextView style="@style/SectionHeader" android:text="DESTINATION STOP" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <TextView style="@style/Label" android:text="STOP CODE" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <EditText android:id="@+id/input_stop2" style="@style/Input" android:hint="e.g. 16151" android:inputType="number" android:layout_width="match_parent" android:layout_height="52dp"/>
+        <TextView style="@style/Label" android:text="LABEL" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <EditText android:id="@+id/input_label2" style="@style/Input" android:hint="e.g. To Home" android:inputType="text" android:layout_width="match_parent" android:layout_height="52dp"/>
+
+        <!-- Destination network detect -->
+        <TextView style="@style/Label" android:text="DESTINATION NETWORK (tap Detect from each WiFi spot)" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <TextView
+            android:id="@+id/text_gw_dest"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/input_bg"
+            android:textColor="#94a3b8"
+            android:textSize="12sp"
+            android:gravity="center_vertical"
+            android:padding="12dp"
+            android:minHeight="48dp"
+            android:layout_marginBottom="8dp"
+            android:text="Not saved"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="44dp" android:orientation="horizontal" android:layout_marginBottom="16dp">
+            <TextView
+                android:id="@+id/btn_detect_dest"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/btn_bg"
+                android:text="+ Detect Now"
+                android:textColor="#ffffff"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:gravity="center"/>
+            <TextView
+                android:id="@+id/btn_clear_dest"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="Clear"
+                android:textColor="#ef4444"
+                android:textSize="13sp"
+                android:gravity="center"
+                android:paddingLeft="16dp"
+                android:paddingRight="4dp"/>
+        </LinearLayout>
+
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#1e293b" android:layout_marginBottom="20dp"/>
+
+        <!-- Time format -->
+        <TextView style="@style/SectionHeader" android:text="TIME FORMAT" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="52dp" android:orientation="horizontal" android:layout_marginBottom="20dp">
+            <TextView
+                android:id="@+id/btn_fmt_abs"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/btn_bg"
+                android:text="14:35 (clock)"
+                android:textColor="#ffffff"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:layout_marginRight="6dp"/>
+            <TextView
+                android:id="@+id/btn_fmt_rel"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/input_bg"
+                android:text="5 min (countdown)"
+                android:textColor="#64748b"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:gravity="center"/>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/perm_note"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tap 'Detect Now' while connected to each network. No location permission needed."
+            android:textColor="#64748b"
+            android:textSize="12sp"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- Battery tip -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:background="@drawable/input_bg"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⚡"
+                android:textSize="14sp"
+                android:paddingRight="10dp"
+                android:paddingTop="1dp"/>
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="REQUIRED FOR WIDGET TO WORK"
+                    android:textColor="#fbbf24"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.08"
+                    android:layout_marginBottom="4dp"/>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Go to Settings → Apps → Smart Bus → Battery → select Unrestricted. Without this, the widget may not refresh in the background."
+                    android:textColor="#94a3b8"
+                    android:textSize="12sp"
+                    android:lineSpacingMultiplier="1.4"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/btn_add"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:background="@drawable/btn_bg"
+            android:text="Save Settings"
+            android:textColor="#ffffff"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:gravity="center"/>
+
+        <!-- About card: developer + data & usage combined -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/input_bg"
+            android:padding="16dp"
+            android:layout_marginTop="28dp"
+            android:layout_marginBottom="24dp">
+
+            <!-- Header row: label + share icon -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="10dp">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="DEVELOPED BY"
+                    android:textColor="#374151"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.12"/>
+                <TextView
+                    android:id="@+id/btn_share_app"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:text="↑"
+                    android:textColor="#60a5fa"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:background="@drawable/input_bg"/>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Mohamed Samshad"
+                android:textColor="#e2e8f0"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="10dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="6dp">
+                <TextView
+                    android:layout_width="20dp"
+                    android:layout_height="wrap_content"
+                    android:text="✉"
+                    android:textColor="#475569"
+                    android:textSize="12sp"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="samshadnc@pm.me"
+                    android:textColor="#64748b"
+                    android:textSize="12sp"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <TextView
+                    android:layout_width="20dp"
+                    android:layout_height="wrap_content"
+                    android:text="⊕"
+                    android:textColor="#475569"
+                    android:textSize="12sp"/>
+                <TextView
+                    android:id="@+id/dev_website"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="samshadnc.com"
+                    android:textColor="#60a5fa"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:background="@null"/>
+            </LinearLayout>
+
+            <!-- Divider -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#2d3f52"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="12dp"/>
+
+            <!-- Data & usage section -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="DATA &amp; USAGE"
+                android:textColor="#374151"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.12"
+                android:layout_marginBottom="8dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Bus arrival times are provided by BusRouter SG, a community-built open API powered by LTA&#8217;s public dataset. This app is not affiliated with or endorsed by LTA or any official body."
+                android:textColor="#475569"
+                android:textSize="11sp"
+                android:lineSpacingMultiplier="1.4"
+                android:layout_marginBottom="8dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Free for personal use only. Do not redistribute commercially or misrepresent as an official product."
+                android:textColor="#475569"
+                android:textSize="11sp"
+                android:lineSpacingMultiplier="1.4"
+                android:layout_marginBottom="10dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Data source: "
+                    android:textColor="#374151"
+                    android:textSize="11sp"/>
+                <TextView
+                    android:id="@+id/link_busrouter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="busrouter.sg"
+                    android:textColor="#60a5fa"
+                    android:textSize="11sp"
+                    android:textStyle="bold"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="  ·  "
+                    android:textColor="#374151"
+                    android:textSize="11sp"/>
+                <TextView
+                    android:id="@+id/link_lta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="data.gov.sg"
+                    android:textColor="#60a5fa"
+                    android:textSize="11sp"
+                    android:textStyle="bold"/>
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

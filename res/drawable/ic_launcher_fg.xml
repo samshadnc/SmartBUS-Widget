@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Bus body (green) — centred with ~20dp padding each side -->
+    <path
+        android:fillColor="#4ade80"
+        android:pathData="M28,22 L80,22 Q86,22 86,28 L86,72 Q86,78 80,78 L28,78 Q22,78 22,72 L22,28 Q22,22 28,22 Z"/>
+
+    <!-- Roof stripe (darker green) -->
+    <path
+        android:fillColor="#22c55e"
+        android:pathData="M28,22 L80,22 Q86,22 86,28 L86,36 L22,36 L22,28 Q22,22 28,22 Z"/>
+
+    <!-- Left window -->
+    <path
+        android:fillColor="#0d2010"
+        android:pathData="M27,40 Q27,38 29,38 L51,38 Q53,38 53,40 L53,58 Q53,60 51,60 L29,60 Q27,60 27,58 Z"/>
+
+    <!-- Right window -->
+    <path
+        android:fillColor="#0d2010"
+        android:pathData="M55,40 Q55,38 57,38 L81,38 Q83,38 83,40 L83,58 Q83,60 81,60 L57,60 Q55,60 55,58 Z"/>
+
+    <!-- Door -->
+    <path
+        android:fillColor="#16a34a"
+        android:pathData="M36,62 L70,62 L70,78 L36,78 Z"/>
+
+    <!-- Door split line -->
+    <path
+        android:fillColor="#0d2010"
+        android:pathData="M52,62 L54,62 L54,78 L52,78 Z"/>
+
+    <!-- Left wheel -->
+    <path
+        android:fillColor="#1e293b"
+        android:pathData="M32,74 A9,9 0 1 0 32,92 A9,9 0 1 0 32,74 Z"/>
+
+    <!-- Left wheel hub -->
+    <path
+        android:fillColor="#4b5563"
+        android:pathData="M29,80 A3,3 0 1 0 29,86 A3,3 0 1 0 29,80 Z"/>
+
+    <!-- Right wheel -->
+    <path
+        android:fillColor="#1e293b"
+        android:pathData="M76,74 A9,9 0 1 0 76,92 A9,9 0 1 0 76,74 Z"/>
+
+    <!-- Right wheel hub -->
+    <path
+        android:fillColor="#4b5563"
+        android:pathData="M73,80 A3,3 0 1 0 73,86 A3,3 0 1 0 73,80 Z"/>
+
+</vector>

@@ -1,0 +1,16 @@
+# Build output
+build/
+
+# Signed APK (distribute via GitHub Releases, not source tree)
+*.apk
+*.idsig
+
+# Signing keystore — never commit this; keep a backup outside the repo
+*.keystore
+*.jks
+
+# IDE / OS
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
