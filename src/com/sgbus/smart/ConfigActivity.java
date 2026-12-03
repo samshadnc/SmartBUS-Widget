@@ -275,12 +275,26 @@ public class ConfigActivity extends Activity {
         Toast.makeText(this, "Downloading update…", Toast.LENGTH_SHORT).show();
         new Thread(() -> {
             try {
-                // Follow redirects manually (GitHub redirects to CDN)
-                HttpURLConnection conn = (HttpURLConnection) new URL(downloadUrl).openConnection();
-                conn.setConnectTimeout(30000);
-                conn.setReadTimeout(30000);
-                conn.setRequestProperty("User-Agent", "SmartBusWidget/1.0");
-                conn.setInstanceFollowRedirects(true);
+                // Follow redirects manually — GitHub redirects to objects.githubusercontent.com
+                String urlStr = downloadUrl;
+                HttpURLConnection conn = null;
+                for (int hop = 0; hop < 5; hop++) {
+                    conn = (HttpURLConnection) new URL(urlStr).openConnection();
+                    conn.setConnectTimeout(30000);
+                    conn.setReadTimeout(30000);
+                    conn.setRequestProperty("User-Agent", "SmartBusWidget/1.0");
+                    conn.setInstanceFollowRedirects(false);
+                    int code = conn.getResponseCode();
+                    if (code == HttpURLConnection.HTTP_MOVED_TEMP
+                            || code == HttpURLConnection.HTTP_MOVED_PERM
+                            || code == 307 || code == 308) {
+                        String location = conn.getHeaderField("Location");
+                        conn.disconnect();
+                        urlStr = location;
+                    } else {
+                        break;
+                    }
+                }
 
                 java.io.File dst = new java.io.File(getCacheDir(), "SmartBus.apk");
                 try (java.io.InputStream in = conn.getInputStream();
@@ -290,6 +304,12 @@ public class ConfigActivity extends Activity {
                     while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
                 }
                 conn.disconnect();
+
+                if (dst.length() < 10000) {
+                    runOnUiThread(() -> Toast.makeText(this,
+                        "Download failed — file too small, try again", Toast.LENGTH_LONG).show());
+                    return;
+                }
 
                 runOnUiThread(() -> {
                     // Android 8+: check if this app is allowed to install packages
