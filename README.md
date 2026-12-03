@@ -2,6 +2,18 @@
 
 An Android home screen widget that shows Singapore bus arrival times — with automatic direction detection based on your Wi-Fi network, so it always highlights the stop you actually care about.
 
+## Download & Install
+
+> **Android 7.0 or higher required.**
+
+1. Go to the [**Releases**](../../releases/latest) page and download `SmartBus.apk`
+2. Open the downloaded file on your phone — tap **Install** (you may need to allow installs from unknown sources in your browser/file manager settings)
+3. Add the widget: long-press your home screen → **Widgets** → **Smart Bus**
+4. The settings screen opens — enter your bus number and stop codes (find stop codes at [busrouter.sg](https://busrouter.sg))
+5. Go to **Settings → Apps → Smart Bus → Battery → Unrestricted** so the widget refreshes properly
+
+---
+
 Built without Android Studio or Gradle. Pure Java, compiled with a single shell script.
 
 ---
